@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #000000;
+    --border: #e2e8f0;
+    --card-bg: #f8fafc;
+    --card-hover: #f1f5f9;
+    --primary: #0189c7;
+    --primary-hover: #016a9c;
+    --accent: #facc15; /* Yellow */
+    --accent-hover: #eab308;
+  }
+
+  .dark {
+    --background: #000000;
+    --foreground: #ffffff;
+    --border: #1a2332;
+    --card-bg: #0a0a0a;
+    --card-hover: #141414;
+    --primary: #0189c7;
+    --primary-hover: #0177ad;
+    --accent: #facc15; /* Yellow */
+    --accent-hover: #eab308;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-md border-b border-border bg-white/80 dark:bg-slate-900/80;
+  }
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full hover:bg-slate-400 dark:hover:bg-slate-500 transition-colors;
+}
